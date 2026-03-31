@@ -1,0 +1,2955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blend Odontologia — Analisis de Inteligencia Comercial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --bg-glass: rgba(255, 255, 255, 0.03);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-teal: #14b8a6;
+            --accent-teal-light: #5eead4;
+            --accent-blue: #3b82f6;
+            --accent-blue-light: #93c5fd;
+            --accent-purple: #a78bfa;
+            --accent-gold: #fbbf24;
+            --accent-rose: #fb7185;
+            --accent-green: #34d399;
+            --accent-orange: #fb923c;
+            --gradient-main: linear-gradient(135deg, #14b8a6, #3b82f6);
+            --gradient-hero: linear-gradient(135deg, #0f172a 0%, #0c1a2e 30%, #0a1628 60%, #0d1117 100%);
+            --gradient-card: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(59, 130, 246, 0.05));
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px rgba(20, 184, 166, 0.15);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-teal); border-radius: 4px; }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes countUp { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInFromTop {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+            0%, 100% { border-color: rgba(20, 184, 166, 0.3); }
+            50% { border-color: rgba(20, 184, 166, 0.7); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== BACKGROUND EFFECTS ========== */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image:
+                linear-gradient(rgba(20, 184, 166, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(20, 184, 166, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-orbs {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-orbs::before {
+            content: '';
+            position: absolute;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.08), transparent 70%);
+            top: -200px; right: -100px;
+            animation: float 20s ease-in-out infinite;
+        }
+        .bg-orbs::after {
+            content: '';
+            position: absolute;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.06), transparent 70%);
+            bottom: -100px; left: -100px;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        /* ========== LAYOUT ========== */
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+            transition: all 0.3s ease;
+        }
+        .nav-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--accent-teal);
+        }
+        .nav-brand i { font-size: 1.3rem; }
+        .nav-links { display: flex; gap: 8px; list-style: none; flex-wrap: wrap; }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--accent-teal);
+            background: rgba(20, 184, 166, 0.1);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-hero);
+            position: relative;
+            overflow: hidden;
+            padding-top: 64px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(20, 184, 166, 0.12), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(59, 130, 246, 0.08), transparent);
+        }
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: rgba(20, 184, 166, 0.1);
+            border: 1px solid rgba(20, 184, 166, 0.3);
+            color: var(--accent-teal);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            font-weight: 300;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        .hero-accent {
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            font-weight: 700;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+        }
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .hero-meta span { display: flex; align-items: center; gap: 8px; }
+        .hero-meta i { color: var(--accent-teal); }
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: float 3s ease-in-out infinite;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+        }
+        .hero-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            margin-bottom: 32px;
+            margin-top: 20px;
+        }
+        .hero-rating .stars { color: var(--accent-gold); font-size: 1.3rem; }
+        .hero-rating .rating-text { color: var(--accent-gold); font-size: 1.1rem; font-weight: 700; }
+        .hero-rating .review-count { color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* ========== SECTION HEADERS ========== */
+        .section-header { margin-bottom: 56px; }
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: rgba(20, 184, 166, 0.08);
+            border: 1px solid rgba(20, 184, 166, 0.2);
+            color: var(--accent-teal);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+        }
+
+        /* ========== CARDS ========== */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(20, 184, 166, 0.3);
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-4px);
+        }
+
+        /* ========== EXECUTIVE SUMMARY ========== */
+        .exec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .exec-card { position: relative; overflow: hidden; }
+        .exec-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-radius: 3px 3px 0 0;
+        }
+        .exec-card:nth-child(1)::before { background: var(--gradient-main); }
+        .exec-card:nth-child(2)::before { background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); }
+        .exec-card:nth-child(3)::before { background: linear-gradient(135deg, var(--accent-purple), var(--accent-rose)); }
+        .exec-card:nth-child(4)::before { background: linear-gradient(135deg, var(--accent-green), var(--accent-teal)); }
+        .exec-icon {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+        .exec-card:nth-child(1) .exec-icon { background: rgba(20, 184, 166, 0.15); color: var(--accent-teal); }
+        .exec-card:nth-child(2) .exec-icon { background: rgba(251, 191, 36, 0.15); color: var(--accent-gold); }
+        .exec-card:nth-child(3) .exec-icon { background: rgba(167, 139, 250, 0.15); color: var(--accent-purple); }
+        .exec-card:nth-child(4) .exec-icon { background: rgba(52, 211, 153, 0.15); color: var(--accent-green); }
+        .exec-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+        .exec-card p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; }
+
+        /* ========== KPI COUNTERS ========== */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px;
+            margin: 48px 0;
+        }
+        .kpi-box {
+            text-align: center;
+            padding: 32px 16px;
+            border-radius: var(--radius);
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            transition: all 0.4s ease;
+        }
+        .kpi-box:hover {
+            border-color: rgba(20, 184, 166, 0.4);
+            box-shadow: 0 0 30px rgba(20, 184, 166, 0.1);
+        }
+        .kpi-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .kpi-box:nth-child(1) .kpi-value { color: var(--accent-teal); }
+        .kpi-box:nth-child(2) .kpi-value { color: var(--accent-gold); }
+        .kpi-box:nth-child(3) .kpi-value { color: var(--accent-blue-light); }
+        .kpi-box:nth-child(4) .kpi-value { color: var(--accent-green); }
+        .kpi-box:nth-child(5) .kpi-value { color: var(--accent-purple); }
+        .kpi-box:nth-child(6) .kpi-value { color: var(--accent-rose); }
+        .kpi-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* ========== CLINIC PROFILE ========== */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+        .profile-info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .profile-info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            transition: all 0.3s ease;
+        }
+        .profile-info-list li:hover { border-color: rgba(20, 184, 166, 0.3); }
+        .profile-info-list li i {
+            color: var(--accent-teal);
+            font-size: 1.1rem;
+            margin-top: 2px;
+            min-width: 20px;
+            text-align: center;
+        }
+        .profile-info-list li .info-content strong {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+        .profile-info-list li .info-content span {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .specialty-tag {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: var(--radius-xs);
+            background: rgba(20, 184, 166, 0.06);
+            border: 1px solid rgba(20, 184, 166, 0.15);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        .specialty-tag:hover {
+            background: rgba(20, 184, 166, 0.12);
+            border-color: rgba(20, 184, 166, 0.4);
+            transform: translateY(-2px);
+        }
+        .specialty-tag i { color: var(--accent-teal); font-size: 0.85rem; }
+
+        /* ========== TEAM CARDS ========== */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .team-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            background: var(--gradient-card);
+            border: 1px solid var(--border-glass);
+            transition: all 0.3s ease;
+        }
+        .team-card:hover {
+            border-color: rgba(20, 184, 166, 0.3);
+            transform: translateY(-2px);
+        }
+        .team-avatar {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        .team-info h4 { font-size: 1rem; font-weight: 700; margin-bottom: 2px; }
+        .team-info p { color: var(--text-secondary); font-size: 0.82rem; }
+        .team-badges { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+        .team-badge {
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge-teal { background: rgba(20, 184, 166, 0.15); color: var(--accent-teal); }
+        .badge-blue { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue-light); }
+        .badge-purple { background: rgba(167, 139, 250, 0.15); color: var(--accent-purple); }
+        .badge-gold { background: rgba(251, 191, 36, 0.15); color: var(--accent-gold); }
+        .badge-green { background: rgba(52, 211, 153, 0.15); color: var(--accent-green); }
+        .badge-rose { background: rgba(251, 113, 133, 0.15); color: var(--accent-rose); }
+
+        .mention-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background: rgba(20, 184, 166, 0.1);
+            border: 1px solid rgba(20, 184, 166, 0.2);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+        }
+
+        .differentiators { margin-top: 32px; }
+        .diff-item {
+            display: flex;
+            gap: 16px;
+            padding: 18px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+        .diff-item:hover {
+            border-color: rgba(20, 184, 166, 0.3);
+            transform: translateX(4px);
+        }
+        .diff-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .diff-item:nth-child(1) .diff-icon { background: rgba(20, 184, 166, 0.15); color: var(--accent-teal); }
+        .diff-item:nth-child(2) .diff-icon { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue-light); }
+        .diff-item:nth-child(3) .diff-icon { background: rgba(251, 191, 36, 0.15); color: var(--accent-gold); }
+        .diff-item:nth-child(4) .diff-icon { background: rgba(167, 139, 250, 0.15); color: var(--accent-purple); }
+        .diff-text h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+        .diff-text p { font-size: 0.85rem; color: var(--text-secondary); }
+
+        /* ========== SENTIMENT ========== */
+        .sentiment-overview {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .rating-dist-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .rating-dist-bar .star-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            min-width: 28px;
+            text-align: right;
+        }
+        .rating-dist-bar .bar-bg {
+            flex: 1;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        .rating-dist-bar .bar-fill {
+            height: 100%;
+            border-radius: 12px;
+            transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: white;
+        }
+        .rating-dist-bar .bar-count {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            min-width: 40px;
+        }
+
+        .review-scroll-container {
+            max-height: 700px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        .review-scroll-container::-webkit-scrollbar { width: 5px; }
+        .review-scroll-container::-webkit-scrollbar-track { background: transparent; }
+        .review-scroll-container::-webkit-scrollbar-thumb { background: rgba(20, 184, 166, 0.3); border-radius: 3px; }
+
+        .sentiment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+        .review-card {
+            padding: 24px;
+            border-radius: var(--radius);
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            margin-bottom: 16px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .review-card:hover { border-color: rgba(20, 184, 166, 0.3); }
+        .review-card.negative {
+            border-color: rgba(251, 113, 133, 0.2);
+        }
+        .review-card.negative:hover { border-color: rgba(251, 113, 133, 0.5); }
+        .review-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .review-author {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .review-time {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+        .review-stars {
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+        .review-text {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+        .review-text::before { content: '\201C'; color: var(--accent-teal); font-size: 2rem; line-height: 0; vertical-align: -8px; margin-right: 4px; }
+        .review-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tag {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .tag-positive { background: rgba(52, 211, 153, 0.15); color: var(--accent-green); }
+        .tag-location { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue-light); }
+        .tag-quality { background: rgba(167, 139, 250, 0.15); color: var(--accent-purple); }
+        .tag-comfort { background: rgba(251, 191, 36, 0.15); color: var(--accent-gold); }
+        .tag-negative { background: rgba(251, 113, 133, 0.15); color: var(--accent-rose); }
+        .tag-doctor { background: rgba(20, 184, 166, 0.15); color: var(--accent-teal); }
+
+        .sentiment-gauge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        .gauge-circle {
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 24px;
+        }
+        .gauge-inner {
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .gauge-value { font-size: 3rem; font-weight: 900; color: var(--accent-green); line-height: 1; }
+        .gauge-label { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
+
+        .strength-opp-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .so-col h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .so-col h3 i { font-size: 1rem; }
+        .so-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius-xs);
+            background: var(--bg-glass);
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            border-left: 3px solid;
+            line-height: 1.5;
+        }
+        .so-col:first-child .so-item { border-color: var(--accent-green); }
+        .so-col:last-child .so-item { border-color: var(--accent-gold); }
+
+        /* ========== LOCATION / TRAFFIC ========== */
+        .location-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+        .mall-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .mall-stat {
+            text-align: center;
+            padding: 24px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+        }
+        .mall-stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .mall-stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Heatmap */
+        .heatmap-container { margin-top: 32px; }
+        .heatmap {
+            display: grid;
+            grid-template-columns: 80px repeat(12, 1fr);
+            gap: 4px;
+        }
+        .heatmap-header {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 6px 0;
+        }
+        .heatmap-day {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            padding-left: 4px;
+        }
+        .heatmap-cell {
+            aspect-ratio: 1;
+            border-radius: 4px;
+            min-height: 28px;
+            transition: all 0.3s ease;
+            cursor: default;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.5);
+        }
+        .heatmap-cell:hover {
+            transform: scale(1.15);
+            z-index: 10;
+            box-shadow: 0 0 12px rgba(0,0,0,0.5);
+        }
+        .heatmap-cell[data-tooltip]:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            white-space: nowrap;
+            z-index: 20;
+        }
+        .heat-0 { background: rgba(20, 184, 166, 0.05); }
+        .heat-1 { background: rgba(20, 184, 166, 0.12); }
+        .heat-2 { background: rgba(20, 184, 166, 0.22); }
+        .heat-3 { background: rgba(20, 184, 166, 0.32); }
+        .heat-4 { background: rgba(20, 184, 166, 0.42); }
+        .heat-5 { background: rgba(20, 184, 166, 0.55); }
+        .heat-6 { background: rgba(20, 184, 166, 0.68); }
+        .heat-7 { background: rgba(20, 184, 166, 0.80); }
+        .heat-8 { background: rgba(20, 184, 166, 0.90); }
+        .heat-9 { background: rgba(20, 184, 166, 1.0); }
+
+        .heatmap-legend {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            justify-content: flex-end;
+        }
+        .heatmap-legend span { font-size: 0.72rem; color: var(--text-muted); }
+        .legend-cell { width: 18px; height: 18px; border-radius: 3px; }
+
+        .traffic-calc {
+            margin-top: 40px;
+            padding: 32px;
+            border-radius: var(--radius);
+            background: var(--gradient-card);
+            border: 1px solid rgba(20, 184, 166, 0.2);
+        }
+        .traffic-calc h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .traffic-calc h3 i { color: var(--accent-teal); }
+        .calc-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-glass);
+            font-size: 0.92rem;
+        }
+        .calc-row:last-child { border-bottom: none; }
+        .calc-row .calc-label { color: var(--text-secondary); }
+        .calc-row .calc-value { font-weight: 700; }
+        .calc-highlight {
+            background: rgba(20, 184, 166, 0.1);
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            margin-top: 16px;
+            border: 1px solid rgba(20, 184, 166, 0.3);
+        }
+        .calc-highlight .calc-value { color: var(--accent-teal); font-size: 1.2rem; }
+
+        /* ========== COMPETITION ========== */
+        .competition-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+        .comp-table-container { overflow-x: auto; margin-top: 40px; }
+        .comp-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.85rem;
+        }
+        .comp-table thead th {
+            background: rgba(20, 184, 166, 0.1);
+            color: var(--accent-teal);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.75rem;
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 2px solid rgba(20, 184, 166, 0.3);
+        }
+        .comp-table thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+        .comp-table thead th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+        .comp-table tbody td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-glass);
+            color: var(--text-secondary);
+            vertical-align: middle;
+        }
+        .comp-table tbody tr:hover td {
+            background: rgba(20, 184, 166, 0.05);
+            color: var(--text-primary);
+        }
+        .comp-table tbody tr:last-child td { border-bottom: none; }
+        .comp-table .highlight-row td {
+            background: rgba(20, 184, 166, 0.08);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        .rating-stars { color: var(--accent-gold); }
+        .comp-type-badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .type-chain { background: rgba(251, 146, 60, 0.15); color: var(--accent-orange); }
+        .type-independent { background: rgba(20, 184, 166, 0.15); color: var(--accent-teal); }
+        .type-university { background: rgba(167, 139, 250, 0.15); color: var(--accent-purple); }
+        .type-blend { background: rgba(52, 211, 153, 0.2); color: var(--accent-green); }
+        .type-doctoralia { background: rgba(251, 191, 36, 0.15); color: var(--accent-gold); }
+
+        /* ========== POSITIONING MAP ========== */
+        .positioning-map-container { margin-top: 48px; }
+        .position-map {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .axis-label-x {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .axis-label-y {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .axis-line-x {
+            position: absolute;
+            left: 60px; right: 20px;
+            top: 50%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .axis-line-y {
+            position: absolute;
+            top: 20px; bottom: 40px;
+            left: 50%;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .quadrant-label {
+            position: absolute;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.12);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .pos-dot {
+            position: absolute;
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: default;
+            transition: all 0.3s ease;
+            z-index: 5;
+        }
+        .pos-dot:hover { transform: translate(-50%, -50%) scale(1.6); z-index: 10; }
+        .pos-dot-label {
+            position: absolute;
+            white-space: nowrap;
+            font-size: 0.7rem;
+            font-weight: 600;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        .pos-dot.blend { background: var(--accent-teal); box-shadow: 0 0 20px rgba(20, 184, 166, 0.6); width: 20px; height: 20px; }
+        .pos-dot.blend .pos-dot-label { color: var(--accent-teal); font-weight: 700; font-size: 0.78rem; }
+        .pos-dot.chain { background: var(--accent-orange); }
+        .pos-dot.university { background: var(--accent-purple); }
+        .pos-dot.indie { background: var(--accent-blue-light); }
+        .pos-dot.top { background: var(--accent-gold); }
+
+        /* ========== RECOMMENDATIONS ========== */
+        .reco-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 24px;
+        }
+        .reco-card {
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+        .reco-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            border-radius: 4px 0 0 4px;
+        }
+        .reco-priority-alta::before { background: var(--accent-rose); }
+        .reco-priority-media::before { background: var(--accent-gold); }
+        .reco-priority-baja::before { background: var(--accent-blue-light); }
+        .reco-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .reco-number {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .reco-priority-alta .reco-number { background: rgba(251, 113, 133, 0.15); color: var(--accent-rose); }
+        .reco-priority-media .reco-number { background: rgba(251, 191, 36, 0.15); color: var(--accent-gold); }
+        .reco-priority-baja .reco-number { background: rgba(147, 197, 253, 0.15); color: var(--accent-blue-light); }
+        .reco-priority-tag {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .reco-priority-alta .reco-priority-tag { background: rgba(251, 113, 133, 0.15); color: var(--accent-rose); }
+        .reco-priority-media .reco-priority-tag { background: rgba(251, 191, 36, 0.15); color: var(--accent-gold); }
+        .reco-priority-baja .reco-priority-tag { background: rgba(147, 197, 253, 0.15); color: var(--accent-blue-light); }
+        .reco-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+        .reco-card p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; }
+        .reco-metrics {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .reco-metric {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .reco-metric i { font-size: 0.7rem; }
+
+        .impact-effort-container { margin-top: 48px; }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            padding: 48px 0;
+            border-top: 1px solid var(--border-glass);
+            text-align: center;
+        }
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .footer-text {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+        .footer-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--gradient-main);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* ========== CHART CONTAINERS ========== */
+        .chart-wrap {
+            position: relative;
+            width: 100%;
+        }
+        .chart-wrap canvas { width: 100% !important; }
+
+        /* ========== NEGATIVE ANALYSIS BOX ========== */
+        .negative-analysis {
+            margin-top: 32px;
+            padding: 28px;
+            border-radius: var(--radius);
+            background: rgba(251, 113, 133, 0.04);
+            border: 1px solid rgba(251, 113, 133, 0.15);
+        }
+        .negative-analysis h3 {
+            color: var(--accent-rose);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .neg-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .neg-stat {
+            text-align: center;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            background: rgba(251, 113, 133, 0.06);
+            border: 1px solid rgba(251, 113, 133, 0.1);
+        }
+        .neg-stat .value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-rose);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .neg-stat .label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .profile-grid,
+            .sentiment-grid,
+            .sentiment-overview,
+            .location-hero,
+            .competition-layout,
+            .strength-opp-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            section { padding: 48px 0; }
+            .nav-links { display: none; }
+            .heatmap { grid-template-columns: 60px repeat(12, 1fr); gap: 2px; }
+            .heatmap-header { font-size: 0.6rem; }
+            .position-map { height: 360px; }
+            .reco-grid { grid-template-columns: 1fr; }
+            .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+            .team-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .kpi-strip { grid-template-columns: 1fr; }
+            .mall-stats-grid { grid-template-columns: 1fr; }
+            .heatmap { overflow-x: auto; min-width: 600px; }
+        }
+
+        /* ========== PRINT ========== */
+        @media print {
+            .nav, .hero-scroll, .bg-grid, .bg-orbs { display: none; }
+            body { background: white; color: #1a1a1a; }
+            .glass-card { border: 1px solid #ddd; background: white; }
+            section { padding: 20px 0; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-orbs"></div>
+
+    <!-- ============ NAVIGATION ============ -->
+    <nav class="nav" id="navbar">
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <i class="fas fa-tooth"></i>
+                <span>Blend Odontologia BI</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#executive">Resumen</a></li>
+                <li><a href="#profile">Perfil</a></li>
+                <li><a href="#sentiment">Sentimiento</a></li>
+                <li><a href="#location">Ubicacion</a></li>
+                <li><a href="#competition">Competencia</a></li>
+                <li><a href="#recommendations">Acciones</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-chart-line"></i>
+                Inteligencia Comercial
+            </div>
+            <h1 class="hero-title">Blend Odontologia</h1>
+            <p class="hero-subtitle">Analisis de Inteligencia Comercial</p>
+            <p class="hero-accent">Av. Libertad 1348, Oficina 1001 — Vina del Mar, Chile</p>
+            <div class="hero-rating">
+                <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                <span class="rating-text">4.9</span>
+                <span class="review-count">164 resenas Google Maps</span>
+            </div>
+            <div class="hero-meta">
+                <span><i class="fas fa-user-md"></i> Dr. Gino Gomez G. — Director</span>
+                <span><i class="fas fa-calendar"></i> Marzo 2026</span>
+                <span><i class="fas fa-building"></i> Preparado por Increxa BI</span>
+            </div>
+        </div>
+        <a href="#executive" class="hero-scroll"><i class="fas fa-chevron-down"></i></a>
+    </section>
+
+    <!-- ============ KPI STRIP ============ -->
+    <div class="container">
+        <div class="kpi-strip animate-on-scroll">
+            <div class="kpi-box">
+                <div class="kpi-value" data-target="4.9" data-suffix="" data-decimal="true">0</div>
+                <div class="kpi-label">Rating Google</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-value" data-target="164" data-suffix="">0</div>
+                <div class="kpi-label">Resenas totales</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-value" data-target="97" data-suffix="%">0</div>
+                <div class="kpi-label">Sentimiento positivo</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-value" data-target="9" data-suffix="">0</div>
+                <div class="kpi-label">Profesionales</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-value" data-target="18000" data-suffix="">0</div>
+                <div class="kpi-label">Trafico diario Mall</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-value" data-target="85" data-suffix="%">0</div>
+                <div class="kpi-label">Tasa respuesta resenas</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ EXECUTIVE SUMMARY ============ -->
+    <section id="executive">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-bullseye"></i> Hallazgos Clave</div>
+                <h2 class="section-title">Resumen Ejecutivo</h2>
+                <p class="section-subtitle">Los 4 descubrimientos mas relevantes del analisis de 164 resenas reales de Google Maps para Blend Odontologia.</p>
+            </div>
+            <div class="exec-grid">
+                <div class="glass-card exec-card animate-on-scroll">
+                    <div class="exec-icon"><i class="fas fa-star"></i></div>
+                    <h3>Reputacion Excepcional: 4.9 con 164 Resenas</h3>
+                    <p>De 164 resenas, <strong>159 son de 5 estrellas (96.95%)</strong> y solo 5 son de 1 estrella. No hay resenas de 2, 3 o 4 estrellas: es una distribucion binaria que refleja un servicio que genera extrema satisfaccion. Las unicas quejas son administrativas, no clinicas.</p>
+                </div>
+                <div class="glass-card exec-card animate-on-scroll">
+                    <div class="exec-icon"><i class="fas fa-search"></i></div>
+                    <h3>Brecha Digital Critica en Doctoralia</h3>
+                    <p>Los principales competidores en Vina del Mar acumulan entre <strong>135 y 418 resenas en Doctoralia</strong>, donde Blend no tiene presencia. El Dr. Aaron Nunez opera a <strong>100 metros</strong> en la misma torre con 202 resenas. Esta brecha digital es la mayor vulnerabilidad.</p>
+                </div>
+                <div class="glass-card exec-card animate-on-scroll">
+                    <div class="exec-icon"><i class="fas fa-users"></i></div>
+                    <h3>Javiera y Dra. Gnudi: Las Estrellas del Equipo</h3>
+                    <p>La recepcionista Javiera tiene <strong>15+ menciones positivas</strong> (algo extremadamente raro en odontologia). La Dra. Gigliola Gnudi es la profesional mas mencionada con <strong>15+ citas</strong>. Este capital humano es un activo diferenciador que debe comunicarse.</p>
+                </div>
+                <div class="glass-card exec-card animate-on-scroll">
+                    <div class="exec-icon"><i class="fas fa-chess-knight"></i></div>
+                    <h3>Competencia en el Mismo Edificio</h3>
+                    <p>IntegraMedica Dental (pisos 4-5, ~4.2 con 500+ resenas) y Atencion Dental UVM (~3.5, precios bajos) compiten en Mall Marina. Dr. Aaron Nunez esta en Libertad 1405 a metros. Blend debe <strong>diferenciarse por experiencia premium</strong> y el equipo humano.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CLINIC PROFILE ============ -->
+    <section id="profile">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-clinic-medical"></i> Perfil Clinico</div>
+                <h2 class="section-title">Blend Odontologia</h2>
+                <p class="section-subtitle">Clinica dental integral con 9 profesionales identificados, ubicada en el piso 10 de la Torre Mall Marina.</p>
+            </div>
+
+            <div class="profile-grid animate-on-scroll">
+                <div>
+                    <ul class="profile-info-list">
+                        <li>
+                            <i class="fas fa-map-pin"></i>
+                            <div class="info-content">
+                                <strong>Direccion</strong>
+                                <span>Av. Libertad 1348, Oficina 1001, Piso 10, Vina del Mar</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-star"></i>
+                            <div class="info-content">
+                                <strong>Google Maps</strong>
+                                <span>4.9 de 5 — 164 resenas (data_id: 0x9689dddadd40b1f5:0x853894b7a9baf74a)</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div class="info-content">
+                                <strong>Telefono</strong>
+                                <span>+569 4293 9608</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-globe"></i>
+                            <div class="info-content">
+                                <strong>Sitio Web</strong>
+                                <span>blendodontologia.cl</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div class="info-content">
+                                <strong>Horario</strong>
+                                <span>L-V 09:00-13:30 | 15:00-19:00 &bull; Sab 09:00-13:00</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-file-medical"></i>
+                            <div class="info-content">
+                                <strong>Resolucion Sanitaria</strong>
+                                <span>N.o 2205062807 (Pabellon de cirugia menor)</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-credit-card"></i>
+                            <div class="info-content">
+                                <strong>Medios de Pago</strong>
+                                <span>Efectivo, debito, transferencia, tarjetas de credito, hasta 18 cuotas sin interes</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div style="margin-top:28px;">
+                        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:16px;">
+                            <i class="fas fa-star" style="color:var(--accent-gold); margin-right:8px;"></i>
+                            Diferenciadores Clave
+                        </h3>
+                        <div class="diff-item">
+                            <div class="diff-icon"><i class="fas fa-mountain-city"></i></div>
+                            <div class="diff-text">
+                                <h4>Vista panoramica desde el piso 10</h4>
+                                <p>Pacientes mencionan en resenas que "puedes ver el cielo recostado en el sillon dental" y la "gran vista de la ciudad". Experiencia unica y relajante.</p>
+                            </div>
+                        </div>
+                        <div class="diff-item">
+                            <div class="diff-icon"><i class="fas fa-bed-pulse"></i></div>
+                            <div class="diff-text">
+                                <h4>Sedacion consciente</h4>
+                                <p>Servicio diferenciador mencionado en resenas: pacientes con fobia dental lograron completar tratamientos gracias a la sedacion. Muy pocos competidores lo ofrecen.</p>
+                            </div>
+                        </div>
+                        <div class="diff-item">
+                            <div class="diff-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                            <div class="diff-text">
+                                <h4>Financiamiento flexible</h4>
+                                <p>Hasta 18 cuotas sin interes para tratamientos como Invisalign e implantes. Facilita el acceso a tratamientos de alto valor.</p>
+                            </div>
+                        </div>
+                        <div class="diff-item">
+                            <div class="diff-icon"><i class="fas fa-reply-all"></i></div>
+                            <div class="diff-text">
+                                <h4>85% tasa de respuesta a resenas</h4>
+                                <p>La clinica responde a la gran mayoria de resenas con tono profesional y empatico, incluyendo las negativas. Demuestra compromiso con el feedback.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:16px;">
+                        <i class="fas fa-teeth" style="color:var(--accent-teal); margin-right:8px;"></i>
+                        14+ Especialidades
+                    </h3>
+                    <div class="specialties-grid">
+                        <div class="specialty-tag"><i class="fas fa-bed"></i> Sedacion consciente</div>
+                        <div class="specialty-tag"><i class="fas fa-magic"></i> Armonizacion orofacial</div>
+                        <div class="specialty-tag"><i class="fas fa-laptop-medical"></i> Diagnostico digital</div>
+                        <div class="specialty-tag"><i class="fas fa-tooth"></i> Operatoria dental</div>
+                        <div class="specialty-tag"><i class="fas fa-child"></i> Odontopediatria</div>
+                        <div class="specialty-tag"><i class="fas fa-sun"></i> Blanqueamiento</div>
+                        <div class="specialty-tag"><i class="fas fa-gem"></i> Carillas</div>
+                        <div class="specialty-tag"><i class="fas fa-screwdriver-wrench"></i> Implantes</div>
+                        <div class="specialty-tag"><i class="fas fa-teeth-open"></i> Invisalign</div>
+                        <div class="specialty-tag"><i class="fas fa-align-center"></i> Ortodoncia</div>
+                        <div class="specialty-tag"><i class="fas fa-syringe"></i> Endodoncia</div>
+                        <div class="specialty-tag"><i class="fas fa-wave-square"></i> Periodoncia</div>
+                        <div class="specialty-tag"><i class="fas fa-bone"></i> Cirugia maxilofacial</div>
+                        <div class="specialty-tag"><i class="fas fa-head-side-virus"></i> Trastornos ATM</div>
+                    </div>
+
+                    <!-- TEAM SECTION -->
+                    <h3 style="font-size:1.15rem; font-weight:700; margin-top:32px; margin-bottom:16px;">
+                        <i class="fas fa-user-md" style="color:var(--accent-teal); margin-right:8px;"></i>
+                        Equipo Identificado en Resenas (9 profesionales)
+                    </h3>
+                    <div class="team-grid">
+                        <div class="team-card">
+                            <div class="team-avatar"><i class="fas fa-user-md"></i></div>
+                            <div class="team-info">
+                                <h4>Dr. Gino Gomez G.</h4>
+                                <p>Director Tecnico &bull; Implantologo</p>
+                                <div class="team-badges">
+                                    <span class="team-badge badge-teal">Implantologia</span>
+                                    <span class="mention-count"><i class="fas fa-comment"></i> 12+</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar" style="background: linear-gradient(135deg, #a78bfa, #fb7185);"><i class="fas fa-user-md"></i></div>
+                            <div class="team-info">
+                                <h4>Dra. Gigliola Gnudi</h4>
+                                <p>Operatoria, Carillas, Estetica</p>
+                                <div class="team-badges">
+                                    <span class="team-badge badge-gold">Mas mencionada</span>
+                                    <span class="mention-count"><i class="fas fa-comment"></i> 15+</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar" style="background: linear-gradient(135deg, #3b82f6, #14b8a6);"><i class="fas fa-user-md"></i></div>
+                            <div class="team-info">
+                                <h4>Dra. Ximena Christiansen</h4>
+                                <p>Blanqueamiento, General</p>
+                                <div class="team-badges">
+                                    <span class="team-badge badge-blue">General</span>
+                                    <span class="mention-count"><i class="fas fa-comment"></i> 5+</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar" style="background: linear-gradient(135deg, #34d399, #3b82f6);"><i class="fas fa-user-md"></i></div>
+                            <div class="team-info">
+                                <h4>Dra. Constanza Garriga</h4>
+                                <p>Cirugia, General</p>
+                                <div class="team-badges">
+                                    <span class="team-badge badge-green">Cirugia</span>
+                                    <span class="mention-count"><i class="fas fa-comment"></i> 3+</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar" style="background: linear-gradient(135deg, #fb923c, #fbbf24);"><i class="fas fa-user-md"></i></div>
+                            <div class="team-info">
+                                <h4>Dr. Alejandro Orellana</h4>
+                                <p>General</p>
+                                <div class="team-badges">
+                                    <span class="team-badge badge-blue">General</span>
+                                    <span class="mention-count"><i class="fas fa-comment"></i> 2+</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar" style="background: linear-gradient(135deg, #a78bfa, #3b82f6);"><i class="fas fa-user-md"></i></div>
+                            <div class="team-info">
+                                <h4>Dr. Cordoba</h4>
+                                <p>Periodoncista</p>
+                                <div class="team-badges">
+                                    <span class="team-badge badge-purple">Periodoncia</span>
+                                    <span class="mention-count"><i class="fas fa-comment"></i> 2+</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar" style="background: linear-gradient(135deg, #fb7185, #a78bfa);"><i class="fas fa-user-md"></i></div>
+                            <div class="team-info">
+                                <h4>Dra. Carla Mejias</h4>
+                                <p>General</p>
+                                <div class="team-badges">
+                                    <span class="team-badge badge-blue">General</span>
+                                    <span class="mention-count"><i class="fas fa-comment"></i> 1+</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar" style="background: linear-gradient(135deg, #fbbf24, #fb923c);"><i class="fas fa-concierge-bell"></i></div>
+                            <div class="team-info">
+                                <h4>Javiera</h4>
+                                <p>Recepcionista / Admin</p>
+                                <div class="team-badges">
+                                    <span class="team-badge badge-gold">Estrella del equipo</span>
+                                    <span class="mention-count"><i class="fas fa-comment"></i> 15+</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar" style="background: linear-gradient(135deg, #34d399, #14b8a6);"><i class="fas fa-hands-helping"></i></div>
+                            <div class="team-info">
+                                <h4>Camila</h4>
+                                <p>Asistente Dental</p>
+                                <div class="team-badges">
+                                    <span class="team-badge badge-green">Asistente</span>
+                                    <span class="mention-count"><i class="fas fa-comment"></i> 3+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SENTIMENT ANALYSIS ============ -->
+    <section id="sentiment">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-comments"></i> Voz del Paciente</div>
+                <h2 class="section-title">Analisis de Sentimiento</h2>
+                <p class="section-subtitle">Evaluacion exhaustiva de las 164 resenas reales de Google Maps. Rating 4.9 con distribucion binaria: 5 estrellas o 1 estrella.</p>
+            </div>
+
+            <!-- Sentiment Overview: 3 columns -->
+            <div class="sentiment-overview animate-on-scroll">
+                <!-- Gauge -->
+                <div class="glass-card">
+                    <div class="sentiment-gauge">
+                        <div class="gauge-circle" style="background: conic-gradient(var(--accent-green) 0% 96.95%, var(--accent-rose) 96.95% 100%);">
+                            <div class="gauge-inner">
+                                <div class="gauge-value">4.9</div>
+                                <div class="gauge-label">de 5 estrellas</div>
+                            </div>
+                        </div>
+                        <div style="text-align:center;">
+                            <p style="font-size:0.95rem; font-weight:600; margin-bottom:4px;">Sentimiento: <span style="color:var(--accent-green);">Excelente</span></p>
+                            <p style="font-size:0.82rem; color:var(--text-muted);">164 resenas analizadas &bull; 159 positivas &bull; 5 negativas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rating Distribution -->
+                <div class="glass-card">
+                    <h3 style="font-size:1rem; font-weight:700; margin-bottom:20px;">
+                        <i class="fas fa-chart-bar" style="color:var(--accent-gold); margin-right:8px;"></i>
+                        Distribucion de Ratings
+                    </h3>
+                    <div class="rating-dist-bar">
+                        <span class="star-label">5<i class="fas fa-star" style="color:var(--accent-gold); font-size:0.7rem; margin-left:2px;"></i></span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width:96.95%; background: linear-gradient(90deg, var(--accent-green), var(--accent-teal));">159</div>
+                        </div>
+                        <span class="bar-count">96.95%</span>
+                    </div>
+                    <div class="rating-dist-bar">
+                        <span class="star-label">4<i class="fas fa-star" style="color:var(--accent-gold); font-size:0.7rem; margin-left:2px;"></i></span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width:0%; background: rgba(59, 130, 246, 0.6);"></div>
+                        </div>
+                        <span class="bar-count">0%</span>
+                    </div>
+                    <div class="rating-dist-bar">
+                        <span class="star-label">3<i class="fas fa-star" style="color:var(--accent-gold); font-size:0.7rem; margin-left:2px;"></i></span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width:0%; background: rgba(251, 191, 36, 0.6);"></div>
+                        </div>
+                        <span class="bar-count">0%</span>
+                    </div>
+                    <div class="rating-dist-bar">
+                        <span class="star-label">2<i class="fas fa-star" style="color:var(--accent-gold); font-size:0.7rem; margin-left:2px;"></i></span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width:0%; background: rgba(251, 146, 60, 0.6);"></div>
+                        </div>
+                        <span class="bar-count">0%</span>
+                    </div>
+                    <div class="rating-dist-bar">
+                        <span class="star-label">1<i class="fas fa-star" style="color:var(--accent-gold); font-size:0.7rem; margin-left:2px;"></i></span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width:3.05%; background: var(--accent-rose);">5</div>
+                        </div>
+                        <span class="bar-count">3.05%</span>
+                    </div>
+                    <p style="font-size:0.78rem; color:var(--text-muted); margin-top:16px; padding:10px; background:var(--bg-glass); border-radius:var(--radius-xs); border:1px solid var(--border-glass);">
+                        <i class="fas fa-info-circle" style="color:var(--accent-teal); margin-right:4px;"></i>
+                        Distribucion binaria: no hay resenas de 2, 3 o 4 estrellas. Es 5 o 1.
+                    </p>
+                </div>
+
+                <!-- Word Frequency Chart -->
+                <div class="glass-card">
+                    <h3 style="font-size:1rem; font-weight:700; margin-bottom:20px;">
+                        <i class="fas fa-font" style="color:var(--accent-teal); margin-right:8px;"></i>
+                        Frecuencia de Palabras Clave
+                    </h3>
+                    <div class="chart-wrap" style="height:320px;">
+                        <canvas id="wordFreqChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Grid: Positive + Negative -->
+            <div class="sentiment-grid animate-on-scroll">
+                <!-- Positive Reviews -->
+                <div>
+                    <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:16px;">
+                        <i class="fas fa-thumbs-up" style="color:var(--accent-green); margin-right:8px;"></i>
+                        Resenas Destacadas (159 positivas)
+                    </h3>
+                    <div class="review-scroll-container">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="review-author">Jose Eduardo Beiza Olivares</span>
+                                <span class="review-time">Hace 3 meses</span>
+                            </div>
+                            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="review-text">Mi experiencia ha sido excelente desde el primer momento. El trato del dentista es muy cercano y profesional, siempre puntuales y con resultados realmente excelentes. Las instalaciones son modernas, muy limpias y generan mucha confianza. Actualmente sigo en tratamiento y hasta ahora todo ha ido muy bien. Siempre me habia resultado muy dificil ir al dentista por las nauseas, pero aqui me realizaron el tratamiento con sedacion y la experiencia fue excelente. Fui atendida por el periodoncista, el doctor Cordoba, y posteriormente por el implantologo, el doctor Gomez, ambos grandes profesionales que transmiten mucha tranquilidad y confianza. Ademas, la secretaria, Javiera, es muy amable y cercana, lo que hace que todo el proceso sea aun mas agradable. Sin duda, recomiendo esta clinica al 100%</p>
+                            <div class="review-tags">
+                                <span class="tag tag-doctor">Dr. Cordoba</span>
+                                <span class="tag tag-doctor">Dr. Gomez</span>
+                                <span class="tag tag-doctor">Javiera</span>
+                                <span class="tag tag-comfort">Sedacion</span>
+                                <span class="tag tag-positive">100% Recomendado</span>
+                            </div>
+                        </div>
+
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="review-author">Jorge Saldana</span>
+                                <span class="review-time">Hace 1 ano</span>
+                            </div>
+                            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="review-text">Excelente atencion y muy amables al responder mis dudas (que eran muchas). El Doctor explico detalladamente el proceso que debia realizarse en mi caso, lo cual me dio mucha confianza. La Recepcionista Administrativa fue de gran ayuda al momento de agendar mi cita y responder mis inquietudes. La sala de espera tiene una agradable iluminacion natural, y el consultorio cuenta con una gran vista de la ciudad. Ademas, cuando estas recostado en el sillon dental, puedes ver el cielo, lo que hace la experiencia mas relajante. Fue una experiencia muy positiva, desde la atencion hasta el ambiente. Lo recomiendo con confianza</p>
+                            <div class="review-tags">
+                                <span class="tag tag-location">Vista panoramica</span>
+                                <span class="tag tag-positive">Confianza</span>
+                                <span class="tag tag-quality">Profesionalismo</span>
+                                <span class="tag tag-comfort">Ambiente relajante</span>
+                            </div>
+                        </div>
+
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="review-author">VALERIA</span>
+                                <span class="review-time">Hace 3 meses</span>
+                            </div>
+                            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="review-text">Excelente atencion, destaco principalmente a la dra.Gigliola Gnudi, excelente profesional, humana, cercana, detallista, te explica todo el procedimiento, gracias a ella volvi al dentista, la sigo de anos, es realmente seca!! Todo el equipo en realidad desde la recepcion hasta la tecnico, todas tienen un excelente trato, 100% recomiendo la clinica Blend!!!</p>
+                            <div class="review-tags">
+                                <span class="tag tag-doctor">Dra. Gnudi</span>
+                                <span class="tag tag-positive">Excelente trato</span>
+                                <span class="tag tag-quality">Detallista</span>
+                                <span class="tag tag-positive">100% Recomendado</span>
+                            </div>
+                        </div>
+
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="review-author">Carmen Gloria Gorigoitia</span>
+                                <span class="review-time">Hace 1 ano</span>
+                            </div>
+                            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="review-text">Estoy finalizando tratamiento de implantologia, he quedado super contenta y agradecida del profesionalismo y la dedicacion del Dr. Gomez y su equipo en cada fase del proceso. Ha sido largo, sin embargo valio todo el esfuerzo y la paciencia. Blend super recomendados!!!!</p>
+                            <div class="review-tags">
+                                <span class="tag tag-doctor">Dr. Gomez</span>
+                                <span class="tag tag-quality">Implantologia</span>
+                                <span class="tag tag-positive">Dedicacion</span>
+                            </div>
+                        </div>
+
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="review-author">Jellal Fernandez</span>
+                                <span class="review-time">Hace 1 ano</span>
+                            </div>
+                            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="review-text">A hora entiendo porque tienen tanta evaluacion positiva si son un 1000000 de verdad se pasaron hoy fui a realizarme un extraccion de muela del juicio pero de verdad desde la recepcion hasta el medico un amor de equipo muy agradecido y recomendados</p>
+                            <div class="review-tags">
+                                <span class="tag tag-positive">Equipo excelente</span>
+                                <span class="tag tag-quality">Cirugia</span>
+                                <span class="tag tag-positive">Super recomendado</span>
+                            </div>
+                        </div>
+
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="review-author">Traicy Lopez</span>
+                                <span class="review-time">Hace 5 meses</span>
+                            </div>
+                            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="review-text">Muy conforme con la atencion y el profesionalismo del dr Gino Gomez. Desde el primer momento me senti bien recibid@ y atendid@, resolvieron todas mis dudas con amabilidad y eficiencia. Se nota la dedicacion y el compromiso con sus pacientes/clientes. Totalmente recomendable!</p>
+                            <div class="review-tags">
+                                <span class="tag tag-doctor">Dr. Gomez</span>
+                                <span class="tag tag-positive">Amabilidad</span>
+                                <span class="tag tag-quality">Compromiso</span>
+                            </div>
+                        </div>
+
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="review-author">Rodrigo Corrotea</span>
+                                <span class="review-time">Hace 1 mes</span>
+                            </div>
+                            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="review-text">Excelente atencion! Todos en la clinica te reciben y atienden de manera muy cordial y de buen animo. Una mencion especial a la asistente dental en recepcion, Javiera, que te hace sentir muy bienvenido y se da el tiempo de explicar todo lo relacionado con las devoluciones por seguro, y a la Dra. Constanza, que siempre se toma el tiempo para que quedes conforme con el tratamiento.</p>
+                            <div class="review-tags">
+                                <span class="tag tag-doctor">Javiera</span>
+                                <span class="tag tag-doctor">Dra. Constanza</span>
+                                <span class="tag tag-positive">Cordialidad</span>
+                            </div>
+                        </div>
+
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="review-author">LEYLA</span>
+                                <span class="review-time">Reciente</span>
+                            </div>
+                            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="review-text">Hola, soy paciente de Blend, partiendo con el Dr. Gomez implantologo y luego la Dra Gnudi... excelente la atencion desde que llegas, Javiera la recepcionista un siete...</p>
+                            <div class="review-tags">
+                                <span class="tag tag-doctor">Dr. Gomez</span>
+                                <span class="tag tag-doctor">Dra. Gnudi</span>
+                                <span class="tag tag-doctor">Javiera</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Charts + Negative Analysis -->
+                <div>
+                    <!-- Word Cloud as Chart -->
+                    <div class="glass-card" style="margin-bottom:24px;">
+                        <h3 style="font-size:1rem; font-weight:700; margin-bottom:20px;">
+                            <i class="fas fa-chart-bar" style="color:var(--accent-teal); margin-right:8px;"></i>
+                            Menciones por Profesional
+                        </h3>
+                        <div class="chart-wrap" style="height:220px;">
+                            <canvas id="teamMentionsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Negative Analysis -->
+                    <div class="negative-analysis">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Analisis de Resenas Negativas (5 de 164)</h3>
+                        <div class="neg-summary">
+                            <div class="neg-stat">
+                                <div class="value">5</div>
+                                <div class="label">Resenas 1 estrella</div>
+                            </div>
+                            <div class="neg-stat">
+                                <div class="value">3</div>
+                                <div class="label">Sin texto (solo rating)</div>
+                            </div>
+                            <div class="neg-stat">
+                                <div class="value">2</div>
+                                <div class="label">Con queja escrita</div>
+                            </div>
+                            <div class="neg-stat">
+                                <div class="value">0</div>
+                                <div class="label">Quejas clinicas</div>
+                            </div>
+                        </div>
+
+                        <div class="review-card negative">
+                            <div class="review-header">
+                                <span class="review-author">Ignacio Salas</span>
+                                <span class="review-time">Hace 1 ano</span>
+                            </div>
+                            <div class="review-stars" style="color:var(--accent-rose);"><i class="fas fa-star"></i></div>
+                            <p class="review-text" style="font-style:italic;">Espere 1 hora y 20 minutos para que me atendiera el odontologo, por lo cual ni siquiera recibi una disculpa. Ademas, me habian hecho un presupuesto de 40.000 por una limpieza dental; sin embargo, a la salida me cobraron 86.000. Me senti estafado y decidi cancelar el resto de las citas que habia hecho para la siguiente semana.</p>
+                            <div class="review-tags">
+                                <span class="tag tag-negative">Tiempo de espera</span>
+                                <span class="tag tag-negative">Discrepancia de precio</span>
+                                <span class="tag tag-negative">Administrativo</span>
+                            </div>
+                        </div>
+
+                        <div class="review-card negative">
+                            <div class="review-header">
+                                <span class="review-author">grise Martinez</span>
+                                <span class="review-time">Hace 1 ano</span>
+                            </div>
+                            <div class="review-stars" style="color:var(--accent-rose);"><i class="fas fa-star"></i></div>
+                            <p class="review-text" style="font-style:italic;">Pesimo, pero no de los doctores sino de su secretaria que no entrega informacion al ingresar, tampoco envia boleta ni presupuesto que indica medico, al otro dia tuve que llamar porque no habia enviado nada.</p>
+                            <div class="review-tags">
+                                <span class="tag tag-negative">Facturacion</span>
+                                <span class="tag tag-negative">Comunicacion admin</span>
+                                <span class="tag tag-negative">Administrativo</span>
+                            </div>
+                        </div>
+
+                        <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:16px; padding:12px; background:rgba(251,113,133,0.05); border-radius:var(--radius-xs); border:1px solid rgba(251,113,133,0.1);">
+                            <i class="fas fa-lightbulb" style="color:var(--accent-gold); margin-right:6px;"></i>
+                            <strong>Patron clave:</strong> Ambas quejas son 100% administrativas (tiempos de espera, facturacion, comunicacion). Ninguna cuestiona la calidad clinica. Esto indica que el area de mejora es la gestion de recepcion y transparencia de precios, no la calidad del servicio medico.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strengths vs Opportunities Matrix -->
+            <div class="strength-opp-grid animate-on-scroll">
+                <div class="so-col glass-card">
+                    <h3><i class="fas fa-shield-alt" style="color:var(--accent-green);"></i> Fortalezas Confirmadas (164 resenas)</h3>
+                    <div class="so-item">4.9 con 164 resenas: reputacion excelente y consistente</div>
+                    <div class="so-item">Dra. Gnudi es la doctora mas mencionada (15+): pacientes viajan por ella</div>
+                    <div class="so-item">Javiera (recepcionista) con 15+ menciones positivas — extremadamente raro en el sector</div>
+                    <div class="so-item">85% tasa de respuesta a resenas demuestra compromiso activo</div>
+                    <div class="so-item">Solo 2 resenas negativas con texto, ambas administrativas (no clinicas)</div>
+                    <div class="so-item">Vista panoramica desde piso 10 mencionada como experiencia unica y relajante</div>
+                    <div class="so-item">Servicio de sedacion consciente diferenciador (mencionado en resenas)</div>
+                    <div class="so-item">Equipo de 9 profesionales permite cobertura integral</div>
+                </div>
+                <div class="so-col glass-card">
+                    <h3><i class="fas fa-lightbulb" style="color:var(--accent-gold);"></i> Debilidades y Oportunidades</h3>
+                    <div class="so-item">Sin presencia en Doctoralia (competidores tienen 135-418 resenas ahi)</div>
+                    <div class="so-item">No hay reserva online activada en ninguna plataforma</div>
+                    <div class="so-item">Horario sabado limitado (cierra 13:00, peak del mall es 17:00-18:00)</div>
+                    <div class="so-item">Quejas negativas apuntan a transparencia de precios y facturacion</div>
+                    <div class="so-item">18,000 personas pasan diariamente por Mall Marina sin saber de la clinica en piso 10</div>
+                    <div class="so-item">La "experiencia Javiera" podria marketizarse — es raro tener recepcion tan elogiada</div>
+                    <div class="so-item">Horarios pico del mall (Vie-Sab 16-19h) coinciden con cierre de clinica</div>
+                    <div class="so-item">Dr. Nunez opera a 100m en la misma torre con 202 resenas Doctoralia</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ LOCATION & TRAFFIC ============ -->
+    <section id="location">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-map-marked-alt"></i> Analisis Geoestrategico</div>
+                <h2 class="section-title">Ubicacion y Trafico</h2>
+                <p class="section-subtitle">Mall Marina: centro comercial mas importante de la Region de Valparaiso. Datos de Popular Times reales de Google Maps.</p>
+            </div>
+
+            <div class="location-hero animate-on-scroll">
+                <div class="glass-card">
+                    <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:24px;">
+                        <i class="fas fa-building" style="color:var(--accent-teal); margin-right:8px;"></i>
+                        Mall Marina en Numeros
+                    </h3>
+                    <div class="mall-stats-grid">
+                        <div class="mall-stat">
+                            <div class="mall-stat-value" style="color:var(--accent-teal);">222,373</div>
+                            <div class="mall-stat-label">m2 area total</div>
+                        </div>
+                        <div class="mall-stat">
+                            <div class="mall-stat-value" style="color:var(--accent-blue-light);">220</div>
+                            <div class="mall-stat-label">Tiendas</div>
+                        </div>
+                        <div class="mall-stat">
+                            <div class="mall-stat-value" style="color:var(--accent-gold);">4.4<span style="font-size:1rem;">/5</span></div>
+                            <div class="mall-stat-label">Google (40,487 reviews)</div>
+                        </div>
+                        <div class="mall-stat">
+                            <div class="mall-stat-value" style="color:var(--accent-green);">18,000+</div>
+                            <div class="mall-stat-label">Personas/dia puente</div>
+                        </div>
+                        <div class="mall-stat">
+                            <div class="mall-stat-value" style="color:var(--accent-rose);">100%</div>
+                            <div class="mall-stat-label">Peak: Sabado 18:00</div>
+                        </div>
+                        <div class="mall-stat">
+                            <div class="mall-stat-value" style="color:var(--accent-purple);">74%</div>
+                            <div class="mall-stat-label">Dia mas bajo: Jueves</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:20px; padding:16px; border-radius:var(--radius-sm); background:var(--bg-glass); border:1px solid var(--border-glass);">
+                        <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.7;">
+                            <i class="fas fa-info-circle" style="color:var(--accent-teal); margin-right:6px;"></i>
+                            Inaugurado en diciembre de 1999, con expansiones en 2010, 2012 (puente peatonal) y 2018 (seccion Oriente). Anclado por Ripley, Paris, H&M, Zara, Jumbo, Santa Isabel. A menos de 4 cuadras de playas El Sol y Blanca.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:24px;">
+                        <i class="fas fa-chart-pie" style="color:var(--accent-teal); margin-right:8px;"></i>
+                        Trafico Pico por Dia (Google Maps Real Data)
+                    </h3>
+                    <div class="chart-wrap" style="height:300px;">
+                        <canvas id="weeklyTrafficChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HEATMAP with REAL Google Maps data -->
+            <div class="glass-card heatmap-container animate-on-scroll">
+                <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:8px;">
+                    <i class="fas fa-fire" style="color:var(--accent-teal); margin-right:8px;"></i>
+                    Mapa de Calor — Popular Times Reales Google Maps (Mall Marina)
+                </h3>
+                <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:20px;">Datos reales de Google Maps. Valores 0-100 donde 100 = maxima afluencia de la semana. Cada celda muestra el score real.</p>
+                <div style="overflow-x:auto;">
+                    <div class="heatmap" id="heatmapGrid">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+                <div class="heatmap-legend">
+                    <span>0%</span>
+                    <div class="legend-cell heat-0"></div>
+                    <div class="legend-cell heat-1"></div>
+                    <div class="legend-cell heat-2"></div>
+                    <div class="legend-cell heat-3"></div>
+                    <div class="legend-cell heat-4"></div>
+                    <div class="legend-cell heat-5"></div>
+                    <div class="legend-cell heat-6"></div>
+                    <div class="legend-cell heat-7"></div>
+                    <div class="legend-cell heat-8"></div>
+                    <div class="legend-cell heat-9"></div>
+                    <span>100%</span>
+                </div>
+            </div>
+
+            <!-- TRAFFIC CALCULATION -->
+            <div class="traffic-calc animate-on-scroll">
+                <h3><i class="fas fa-calculator"></i> Calculo de Potencial de Captacion</h3>
+                <div class="calc-row">
+                    <span class="calc-label">Trafico diario por puente peatonal</span>
+                    <span class="calc-value">18,000+ personas</span>
+                </div>
+                <div class="calc-row">
+                    <span class="calc-label">Trafico mensual estimado (x30)</span>
+                    <span class="calc-value">540,000 personas</span>
+                </div>
+                <div class="calc-row">
+                    <span class="calc-label">% que busca servicios de salud (est. 3%)</span>
+                    <span class="calc-value">16,200 personas</span>
+                </div>
+                <div class="calc-row">
+                    <span class="calc-label">% que consideraria odontologia (est. 15%)</span>
+                    <span class="calc-value">2,430 personas</span>
+                </div>
+                <div class="calc-row">
+                    <span class="calc-label">Tasa de conversion conservadora (1%)</span>
+                    <span class="calc-value">~24 pacientes/mes</span>
+                </div>
+                <div class="calc-highlight">
+                    <div class="calc-row" style="border:none; padding:0;">
+                        <span class="calc-label" style="font-weight:700; color:var(--text-primary);">Con senaletica en piso 1 + ascensor (tasa 2%)</span>
+                        <span class="calc-value" style="color:var(--accent-teal); font-size:1.3rem;">~49 pacientes/mes</span>
+                    </div>
+                </div>
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-top:12px;">
+                    <i class="fas fa-asterisk" style="margin-right:4px;"></i>
+                    Peak de trafico Viernes y Sabado 16-19h (score 90-100%). La clinica cierra a las 19:00 L-V y 13:00 Sab. Oportunidad: extender horario sabado hasta las 18:00.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ COMPETITION ============ -->
+    <section id="competition">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-chess"></i> Analisis Competitivo</div>
+                <h2 class="section-title">Panorama de Competencia</h2>
+                <p class="section-subtitle">13 competidores analizados de Doctoralia y Google Maps en radio de 2 km desde Blend.</p>
+            </div>
+
+            <div class="competition-layout animate-on-scroll">
+                <div class="glass-card">
+                    <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:20px;">
+                        <i class="fas fa-chart-radar" style="color:var(--accent-teal); margin-right:8px;"></i>
+                        Comparativa Multidimensional
+                    </h3>
+                    <div class="chart-wrap" style="height:360px;">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:20px;">
+                        <i class="fas fa-trophy" style="color:var(--accent-gold); margin-right:8px;"></i>
+                        Resenas por Plataforma — Top Competidores
+                    </h3>
+                    <div class="chart-wrap" style="height:360px;">
+                        <canvas id="reviewsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Competitor Table with REAL DATA -->
+            <div class="comp-table-container glass-card animate-on-scroll" style="margin-top:40px;">
+                <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:20px;">
+                    <i class="fas fa-table" style="color:var(--accent-teal); margin-right:8px;"></i>
+                    Mapa Completo de Competidores — Datos Reales Doctoralia + Google
+                </h3>
+                <table class="comp-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Clinica / Doctor</th>
+                            <th>Plataforma</th>
+                            <th>Rating</th>
+                            <th>Resenas</th>
+                            <th>Ubicacion</th>
+                            <th>Distancia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Dra. Daniela Hoffmeister (DHestetica)</td>
+                            <td><span class="comp-type-badge type-doctoralia">Doctoralia</span></td>
+                            <td><span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span> 5.0</td>
+                            <td><strong>418</strong></td>
+                            <td>14 Norte 571</td>
+                            <td>~500m</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Dr. Jorge Pizarro Zapata</td>
+                            <td><span class="comp-type-badge type-doctoralia">Doctoralia</span></td>
+                            <td><span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span> 5.0</td>
+                            <td><strong>335</strong></td>
+                            <td>Arlegui 440, Of 905</td>
+                            <td>~800m</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Dr. Juan Carlos Caro</td>
+                            <td><span class="comp-type-badge type-doctoralia">Doctoralia</span></td>
+                            <td><span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span> 5.0</td>
+                            <td><strong>229</strong></td>
+                            <td>Arlegui 263</td>
+                            <td>~800m</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Dr. Aaron Nunez</td>
+                            <td><span class="comp-type-badge type-doctoralia">Doctoralia</span></td>
+                            <td><span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span> 5.0</td>
+                            <td><strong>202</strong></td>
+                            <td>Libertad 1405</td>
+                            <td style="color:var(--accent-rose); font-weight:700;">~100m!</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Dra. Deisy Serrato</td>
+                            <td><span class="comp-type-badge type-doctoralia">Doctoralia</span></td>
+                            <td><span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span> 5.0</td>
+                            <td><strong>135</strong></td>
+                            <td>1 Oriente 252</td>
+                            <td>~1km</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Dr. Francisco Fuentes</td>
+                            <td><span class="comp-type-badge type-doctoralia">Doctoralia</span></td>
+                            <td><span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span> 5.0</td>
+                            <td><strong>90</strong></td>
+                            <td>1 Oriente 1167</td>
+                            <td>~1km</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>Dr. Juan Pablo Toledo (LeBlanc)</td>
+                            <td><span class="comp-type-badge type-doctoralia">Doctoralia</span></td>
+                            <td><span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span> 5.0</td>
+                            <td><strong>57</strong></td>
+                            <td>12 Norte 785</td>
+                            <td>~400m</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>IntegraMedica Dental</td>
+                            <td><span class="comp-type-badge type-chain">Google</span></td>
+                            <td><span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span> ~4.2</td>
+                            <td>500+</td>
+                            <td>Mall Marina P4-5</td>
+                            <td style="color:var(--accent-rose); font-weight:700;">Mismo edificio!</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>Atencion Dental UVM</td>
+                            <td><span class="comp-type-badge type-university">Google</span></td>
+                            <td><span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span> ~3.5</td>
+                            <td>50+</td>
+                            <td>Mall Marina</td>
+                            <td style="color:var(--accent-rose); font-weight:700;">Mismo edificio!</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>Clinica Alta Ortodoncia</td>
+                            <td><span class="comp-type-badge type-doctoralia">Doctoralia</span></td>
+                            <td><span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span> 5.0</td>
+                            <td><strong>42</strong></td>
+                            <td>1 Poniente 123</td>
+                            <td>~600m</td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>Clinica Quintamar</td>
+                            <td><span class="comp-type-badge type-doctoralia">Doctoralia</span></td>
+                            <td><span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span> 5.0</td>
+                            <td><strong>40</strong></td>
+                            <td>Limache 1724</td>
+                            <td>~2km</td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td>Dr. Heraldo Seguel</td>
+                            <td><span class="comp-type-badge type-doctoralia">Doctoralia</span></td>
+                            <td><span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span> 5.0</td>
+                            <td><strong>57</strong></td>
+                            <td>1 Norte 461</td>
+                            <td>~700m</td>
+                        </tr>
+                        <tr class="highlight-row">
+                            <td>13</td>
+                            <td><i class="fas fa-tooth" style="color:var(--accent-teal); margin-right:6px;"></i>Blend Odontologia</td>
+                            <td><span class="comp-type-badge type-blend">Google Maps</span></td>
+                            <td><span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span> 4.9</td>
+                            <td><strong>164</strong></td>
+                            <td>Libertad 1348, P10</td>
+                            <td>—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Positioning Map -->
+            <div class="positioning-map-container glass-card animate-on-scroll" style="margin-top:40px;">
+                <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:20px;">
+                    <i class="fas fa-crosshairs" style="color:var(--accent-teal); margin-right:8px;"></i>
+                    Mapa de Posicionamiento Competitivo
+                </h3>
+                <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:20px;">
+                    Eje X: Presencia Digital (resenas, booking online, Doctoralia) &bull; Eje Y: Amplitud de Servicios (especialidades, tecnologia, equipo)
+                </p>
+                <div class="position-map">
+                    <div class="axis-line-x"></div>
+                    <div class="axis-line-y"></div>
+                    <div class="axis-label-x">Presencia Digital &rarr;</div>
+                    <div class="axis-label-y">Amplitud de Servicios &rarr;</div>
+                    <div class="quadrant-label" style="top:40px; right:40px;">Alta Amplitud / Alta Digital</div>
+                    <div class="quadrant-label" style="top:40px; left:70px;">Alta Amplitud / Baja Digital</div>
+                    <div class="quadrant-label" style="bottom:50px; right:40px;">Baja Amplitud / Alta Digital</div>
+                    <div class="quadrant-label" style="bottom:50px; left:70px;">Baja Amplitud / Baja Digital</div>
+
+                    <!-- Blend: High services, Medium-Low digital (164 Google, 0 Doctoralia) -->
+                    <div class="pos-dot blend" style="left:30%; top:12%;">
+                        <span class="pos-dot-label">Blend (164 Google)</span>
+                    </div>
+                    <!-- IntegraMedica: High services (chain), Medium digital -->
+                    <div class="pos-dot chain" style="left:45%; top:25%;">
+                        <span class="pos-dot-label">IntegraMedica (500+)</span>
+                    </div>
+                    <!-- UVM: Low services, Low digital -->
+                    <div class="pos-dot university" style="left:15%; top:78%;">
+                        <span class="pos-dot-label">UVM Dental (50+)</span>
+                    </div>
+                    <!-- Dra. Hoffmeister: Specialized, Very high digital -->
+                    <div class="pos-dot top" style="left:88%; top:35%;">
+                        <span class="pos-dot-label">Hoffmeister (418)</span>
+                    </div>
+                    <!-- Dr. Pizarro: Specialized, High digital -->
+                    <div class="pos-dot top" style="left:78%; top:45%;">
+                        <span class="pos-dot-label">Pizarro (335)</span>
+                    </div>
+                    <!-- Dr. Caro: Specialized, High digital -->
+                    <div class="pos-dot top" style="left:70%; top:42%;">
+                        <span class="pos-dot-label">Caro (229)</span>
+                    </div>
+                    <!-- Dr. Nunez: Same tower! -->
+                    <div class="pos-dot indie" style="left:65%; top:55%;">
+                        <span class="pos-dot-label">Nunez (202) &#9888; 100m</span>
+                    </div>
+                    <!-- Dra. Serrato -->
+                    <div class="pos-dot indie" style="left:55%; top:52%;">
+                        <span class="pos-dot-label">Serrato (135)</span>
+                    </div>
+                    <!-- Dr. Fuentes -->
+                    <div class="pos-dot indie" style="left:42%; top:50%;">
+                        <span class="pos-dot-label">Fuentes (90)</span>
+                    </div>
+
+                    <!-- Arrow showing where Blend should move -->
+                    <svg style="position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:4;">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#14b8a6" opacity="0.6" />
+                            </marker>
+                        </defs>
+                        <line x1="32%" y1="14%" x2="62%" y2="14%" stroke="#14b8a6" stroke-width="2" stroke-dasharray="6,4" opacity="0.5" marker-end="url(#arrowhead)" />
+                        <text x="47%" y="10%" fill="#14b8a6" font-size="11" font-weight="600" text-anchor="middle" opacity="0.7">Meta: activar Doctoralia</text>
+                    </svg>
+                </div>
+                <div style="display:flex; gap:24px; margin-top:16px; flex-wrap:wrap;">
+                    <span style="display:flex; align-items:center; gap:8px; font-size:0.78rem; color:var(--text-muted);">
+                        <span style="width:12px; height:12px; border-radius:50%; background:var(--accent-teal); display:inline-block;"></span> Blend
+                    </span>
+                    <span style="display:flex; align-items:center; gap:8px; font-size:0.78rem; color:var(--text-muted);">
+                        <span style="width:12px; height:12px; border-radius:50%; background:var(--accent-orange); display:inline-block;"></span> Cadenas
+                    </span>
+                    <span style="display:flex; align-items:center; gap:8px; font-size:0.78rem; color:var(--text-muted);">
+                        <span style="width:12px; height:12px; border-radius:50%; background:var(--accent-gold); display:inline-block;"></span> Top Doctoralia (200+)
+                    </span>
+                    <span style="display:flex; align-items:center; gap:8px; font-size:0.78rem; color:var(--text-muted);">
+                        <span style="width:12px; height:12px; border-radius:50%; background:var(--accent-blue-light); display:inline-block;"></span> Independientes Doctoralia
+                    </span>
+                    <span style="display:flex; align-items:center; gap:8px; font-size:0.78rem; color:var(--text-muted);">
+                        <span style="width:12px; height:12px; border-radius:50%; background:var(--accent-purple); display:inline-block;"></span> Universidad
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ RECOMMENDATIONS ============ -->
+    <section id="recommendations">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-rocket"></i> Plan de Accion</div>
+                <h2 class="section-title">Recomendaciones Estrategicas</h2>
+                <p class="section-subtitle">8 acciones priorizadas por impacto y esfuerzo, basadas en datos reales de 164 resenas, 13 competidores y trafico del mall.</p>
+            </div>
+
+            <div class="reco-grid animate-on-scroll">
+                <!-- 1 -->
+                <div class="glass-card reco-card reco-priority-alta">
+                    <div class="reco-header">
+                        <div class="reco-number">1</div>
+                        <span class="reco-priority-tag">Prioridad Alta</span>
+                    </div>
+                    <h3>Activar Doctoralia: Dr. Gomez + Dra. Gnudi</h3>
+                    <p>Crear perfiles premium con agenda online, fotos y precios. <strong>La Dra. Hoffmeister tiene 418 resenas en Doctoralia y esta a 500m.</strong> El Dr. Nunez tiene 202 en la misma torre. Blend tiene 0 — esta es la brecha mas critica. Empezar con Gomez (implantologia) y Gnudi (la mas mencionada en resenas).</p>
+                    <div class="reco-metrics">
+                        <span class="reco-metric"><i class="fas fa-bolt" style="color:var(--accent-rose);"></i> Impacto: Muy Alto</span>
+                        <span class="reco-metric"><i class="fas fa-clock" style="color:var(--accent-gold);"></i> Esfuerzo: Bajo</span>
+                        <span class="reco-metric"><i class="fas fa-calendar" style="color:var(--accent-teal);"></i> Semana 1</span>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="glass-card reco-card reco-priority-alta">
+                    <div class="reco-header">
+                        <div class="reco-number">2</div>
+                        <span class="reco-priority-tag">Prioridad Alta</span>
+                    </div>
+                    <h3>Campana de Recoleccion de Resenas Google</h3>
+                    <p>164 resenas es bueno pero los competidores en Doctoralia acumulan mas. Implementar protocolo post-atencion: WhatsApp/email pidiendo resena. <strong>Meta: 250 resenas Google en 3 meses.</strong> Aprovechar la satisfaccion del 97% de pacientes. Javiera puede liderarlo desde recepcion.</p>
+                    <div class="reco-metrics">
+                        <span class="reco-metric"><i class="fas fa-bolt" style="color:var(--accent-rose);"></i> Impacto: Muy Alto</span>
+                        <span class="reco-metric"><i class="fas fa-clock" style="color:var(--accent-gold);"></i> Esfuerzo: Bajo</span>
+                        <span class="reco-metric"><i class="fas fa-calendar" style="color:var(--accent-teal);"></i> Semana 1-2</span>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="glass-card reco-card reco-priority-alta">
+                    <div class="reco-header">
+                        <div class="reco-number">3</div>
+                        <span class="reco-priority-tag">Prioridad Alta</span>
+                    </div>
+                    <h3>Corregir Procesos Administrativos</h3>
+                    <p>Las 2 unicas quejas con texto son sobre facturacion y tiempos de espera. <strong>Ignacio Salas: presupuesto de $40K pero cobro $86K. Grise Martinez: boleta no enviada.</strong> Implementar: confirmacion de presupuesto por escrito, envio automatico de boleta, y protocolo de disculpa si hay demora >15 min.</p>
+                    <div class="reco-metrics">
+                        <span class="reco-metric"><i class="fas fa-bolt" style="color:var(--accent-rose);"></i> Impacto: Alto</span>
+                        <span class="reco-metric"><i class="fas fa-clock" style="color:var(--accent-gold);"></i> Esfuerzo: Bajo</span>
+                        <span class="reco-metric"><i class="fas fa-calendar" style="color:var(--accent-teal);"></i> Semana 1</span>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class="glass-card reco-card reco-priority-alta">
+                    <div class="reco-header">
+                        <div class="reco-number">4</div>
+                        <span class="reco-priority-tag">Prioridad Alta</span>
+                    </div>
+                    <h3>Senaletica Estrategica en Mall Marina</h3>
+                    <p>18,000 personas/dia pasan por el mall. Peak: <strong>Sabado 18:00 = 100% afluencia, Viernes 17-18h = 96%</strong>. Instalar senaletica en planta baja, ascensores y directorio. Considerar totem digital con before/after de tratamientos y "vista panoramica desde piso 10".</p>
+                    <div class="reco-metrics">
+                        <span class="reco-metric"><i class="fas fa-bolt" style="color:var(--accent-rose);"></i> Impacto: Muy Alto</span>
+                        <span class="reco-metric"><i class="fas fa-clock" style="color:var(--accent-gold);"></i> Esfuerzo: Medio</span>
+                        <span class="reco-metric"><i class="fas fa-calendar" style="color:var(--accent-teal);"></i> Mes 1</span>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div class="glass-card reco-card reco-priority-media">
+                    <div class="reco-header">
+                        <div class="reco-number">5</div>
+                        <span class="reco-priority-tag">Prioridad Media</span>
+                    </div>
+                    <h3>Marketizar la "Experiencia Javiera"</h3>
+                    <p>Con 15+ menciones positivas, Javiera es tan reconocida como los doctores. <strong>Esto es extremadamente raro en odontologia.</strong> Usar en marketing: "Desde que llegas, te reciben con calidez". Incluir su nombre en la comunicacion de la clinica. Es un diferenciador genuino que la competencia no puede copiar.</p>
+                    <div class="reco-metrics">
+                        <span class="reco-metric"><i class="fas fa-bolt" style="color:var(--accent-gold);"></i> Impacto: Alto</span>
+                        <span class="reco-metric"><i class="fas fa-clock" style="color:var(--accent-gold);"></i> Esfuerzo: Bajo</span>
+                        <span class="reco-metric"><i class="fas fa-calendar" style="color:var(--accent-teal);"></i> Mes 1</span>
+                    </div>
+                </div>
+
+                <!-- 6 -->
+                <div class="glass-card reco-card reco-priority-media">
+                    <div class="reco-header">
+                        <div class="reco-number">6</div>
+                        <span class="reco-priority-tag">Prioridad Media</span>
+                    </div>
+                    <h3>Contenido Instagram/TikTok Before-After</h3>
+                    <p>Dra. Gnudi (carillas, estetica) y Dr. Gomez (implantes) tienen material ideal para contenido visual. Los videos de transformaciones dentales tienen <strong>100K-1M vistas posibles</strong>. Publicar 3x/semana. Incluir la vista panoramica como backdrop unico.</p>
+                    <div class="reco-metrics">
+                        <span class="reco-metric"><i class="fas fa-bolt" style="color:var(--accent-gold);"></i> Impacto: Alto</span>
+                        <span class="reco-metric"><i class="fas fa-clock" style="color:var(--accent-gold);"></i> Esfuerzo: Medio</span>
+                        <span class="reco-metric"><i class="fas fa-calendar" style="color:var(--accent-teal);"></i> Mes 1-2</span>
+                    </div>
+                </div>
+
+                <!-- 7 -->
+                <div class="glass-card reco-card reco-priority-media">
+                    <div class="reco-header">
+                        <div class="reco-number">7</div>
+                        <span class="reco-priority-tag">Prioridad Media</span>
+                    </div>
+                    <h3>Ampliar Horario Sabados hasta 17:00-18:00</h3>
+                    <p>Datos reales de Google Maps: Sabado peak es 17-18h (score 99-100%). <strong>Blend cierra a las 13:00.</strong> El 55% del trafico del sabado ocurre despues de las 13:00. Extender hasta 17:00-18:00 captaria el segmento que trabaja L-V y el peak del mall.</p>
+                    <div class="reco-metrics">
+                        <span class="reco-metric"><i class="fas fa-bolt" style="color:var(--accent-gold);"></i> Impacto: Alto</span>
+                        <span class="reco-metric"><i class="fas fa-clock" style="color:var(--accent-gold);"></i> Esfuerzo: Alto</span>
+                        <span class="reco-metric"><i class="fas fa-calendar" style="color:var(--accent-teal);"></i> Mes 2-3</span>
+                    </div>
+                </div>
+
+                <!-- 8 -->
+                <div class="glass-card reco-card reco-priority-baja">
+                    <div class="reco-header">
+                        <div class="reco-number">8</div>
+                        <span class="reco-priority-tag">Prioridad Baja</span>
+                    </div>
+                    <h3>Alianzas con Seguros y Convenios Empresa</h3>
+                    <p>IntegraMedica compite con red de seguros. Blend puede contactar Colmena, Cruz Blanca, Banmedica para ser clinica preferente. <strong>Convenios con empresas de las torres de oficinas del Mall Marina</strong> y descuentos corporativos. Aprovechar que ya estan en el edificio.</p>
+                    <div class="reco-metrics">
+                        <span class="reco-metric"><i class="fas fa-bolt" style="color:var(--accent-blue-light);"></i> Impacto: Medio</span>
+                        <span class="reco-metric"><i class="fas fa-clock" style="color:var(--accent-gold);"></i> Esfuerzo: Alto</span>
+                        <span class="reco-metric"><i class="fas fa-calendar" style="color:var(--accent-teal);"></i> Mes 3+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impact/Effort Matrix Chart -->
+            <div class="impact-effort-container glass-card animate-on-scroll" style="margin-top:48px;">
+                <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:20px;">
+                    <i class="fas fa-bullseye" style="color:var(--accent-teal); margin-right:8px;"></i>
+                    Matriz Impacto vs Esfuerzo
+                </h3>
+                <div class="chart-wrap" style="height:400px;">
+                    <canvas id="impactEffortChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">
+                <i class="fas fa-brain"></i>
+                EduAgent / Increxa BI
+            </div>
+            <div class="footer-divider"></div>
+            <p class="footer-text">
+                Analisis de Inteligencia Comercial preparado para <strong>Blend Odontologia</strong><br>
+                Dr. Gino Gomez G. &bull; Av. Libertad 1348, Oficina 1001 &bull; Vina del Mar, Chile<br><br>
+                <strong>Fuentes de datos:</strong> Google Maps (164 resenas, Popular Times reales), Doctoralia (12 competidores), Google Places<br>
+                Generado: Marzo 2026 &bull; data_id: 0x9689dddadd40b1f5:0x853894b7a9baf74a<br><br>
+                <span style="color:var(--accent-teal);">Increxa Argentina SRL</span> &bull; Business Intelligence & Trade Marketing<br>
+                Powered by Claude AI (Anthropic)
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // ============ SCROLL ANIMATIONS ============
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // ============ ANIMATED COUNTERS ============
+        function animateCounter(element) {
+            const target = parseFloat(element.dataset.target);
+            const suffix = element.dataset.suffix || '';
+            const isDecimal = element.dataset.decimal === 'true';
+            const duration = 2000;
+            const start = 0;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 4);
+                const current = start + (target - start) * eased;
+                if (isDecimal) {
+                    element.textContent = current.toFixed(1) + suffix;
+                } else {
+                    element.textContent = Math.round(current).toLocaleString('es-CL') + suffix;
+                }
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.kpi-value').forEach(el => animateCounter(el));
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.kpi-strip').forEach(el => counterObserver.observe(el));
+
+        // ============ NAV SCROLL EFFECT ============
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(10, 14, 26, 0.95)';
+                nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+            } else {
+                nav.style.background = 'rgba(10, 14, 26, 0.85)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // ============ CHART DEFAULTS ============
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.plugins.legend.labels.usePointStyle = true;
+        Chart.defaults.plugins.legend.labels.pointStyle = 'circle';
+        Chart.defaults.plugins.legend.labels.padding = 16;
+
+        // ============ WORD FREQUENCY CHART (REAL DATA from 164 reviews) ============
+        new Chart(document.getElementById('wordFreqChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Atencion', 'Excelente', 'Profesional', 'Recomiendo', 'Amable', 'Buena/o', 'Cordial', 'Limpieza', 'Puntual', 'Comodo/a', 'Confianza', 'Dedicada/o', 'Tecnologia', 'Vista', 'Sedacion'],
+                datasets: [{
+                    label: 'Menciones reales',
+                    data: [95, 62, 45, 38, 35, 30, 12, 10, 8, 8, 7, 7, 5, 4, 3],
+                    backgroundColor: [
+                        'rgba(20, 184, 166, 0.85)',
+                        'rgba(52, 211, 153, 0.85)',
+                        'rgba(59, 130, 246, 0.85)',
+                        'rgba(167, 139, 250, 0.85)',
+                        'rgba(251, 191, 36, 0.85)',
+                        'rgba(147, 197, 253, 0.8)',
+                        'rgba(251, 146, 60, 0.8)',
+                        'rgba(251, 113, 133, 0.75)',
+                        'rgba(20, 184, 166, 0.6)',
+                        'rgba(52, 211, 153, 0.6)',
+                        'rgba(59, 130, 246, 0.6)',
+                        'rgba(167, 139, 250, 0.6)',
+                        'rgba(251, 191, 36, 0.6)',
+                        'rgba(147, 197, 253, 0.55)',
+                        'rgba(251, 146, 60, 0.55)'
+                    ],
+                    borderRadius: 6,
+                    borderSkipped: false,
+                    barPercentage: 0.7
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(10, 14, 26, 0.9)',
+                        borderColor: 'rgba(20, 184, 166, 0.3)',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        padding: 12,
+                        callbacks: {
+                            label: (ctx) => `${ctx.parsed.x} menciones en 164 resenas`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { font: { size: 10 } }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { font: { size: 10 } }
+                    }
+                }
+            }
+        });
+
+        // ============ TEAM MENTIONS CHART ============
+        new Chart(document.getElementById('teamMentionsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Javiera', 'Dra. Gnudi', 'Dr. Gomez', 'Dra. Christiansen', 'Camila', 'Dra. Garriga', 'Dr. Orellana', 'Dr. Cordoba', 'Dra. Mejias'],
+                datasets: [{
+                    label: 'Menciones en resenas',
+                    data: [15, 15, 12, 5, 3, 3, 2, 2, 1],
+                    backgroundColor: [
+                        'rgba(251, 191, 36, 0.85)',
+                        'rgba(167, 139, 250, 0.85)',
+                        'rgba(20, 184, 166, 0.85)',
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(52, 211, 153, 0.75)',
+                        'rgba(52, 211, 153, 0.65)',
+                        'rgba(251, 146, 60, 0.7)',
+                        'rgba(147, 197, 253, 0.7)',
+                        'rgba(251, 113, 133, 0.6)'
+                    ],
+                    borderRadius: 6,
+                    borderSkipped: false,
+                    barPercentage: 0.7
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(10, 14, 26, 0.9)',
+                        borderColor: 'rgba(20, 184, 166, 0.3)',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: (ctx) => `${ctx.parsed.x}+ menciones`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { font: { size: 10 } }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { font: { size: 10 } }
+                    }
+                }
+            }
+        });
+
+        // ============ WEEKLY TRAFFIC CHART (REAL Google Maps peak data) ============
+        new Chart(document.getElementById('weeklyTrafficChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Domingo', 'Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sabado'],
+                datasets: [{
+                    label: 'Peak busyness score (%)',
+                    data: [85, 88, 84, 74, 74, 96, 100],
+                    backgroundColor: [
+                        'rgba(20, 184, 166, 0.65)',
+                        'rgba(20, 184, 166, 0.70)',
+                        'rgba(20, 184, 166, 0.65)',
+                        'rgba(20, 184, 166, 0.55)',
+                        'rgba(20, 184, 166, 0.55)',
+                        'rgba(20, 184, 166, 0.88)',
+                        'rgba(20, 184, 166, 0.95)'
+                    ],
+                    borderColor: 'rgba(20, 184, 166, 0.9)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    borderSkipped: false,
+                    barPercentage: 0.65
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(10, 14, 26, 0.9)',
+                        borderColor: 'rgba(20, 184, 166, 0.3)',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: (ctx) => `Peak busyness: ${ctx.parsed.y}%`
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 110,
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { callback: v => v + '%' }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // ============ HEATMAP (REAL Google Maps Popular Times) ============
+        const heatmapData = {
+            // hours: 10am through 9pm (12 columns)
+            'Domingo':   [20, 34, 48, 59, 67, 74, 81, 85, 85, 74, 54, 0],
+            'Lunes':     [33, 49, 63, 71, 75, 78, 83, 88, 88, 77, 56, 0],
+            'Martes':    [33, 48, 60, 68, 71, 75, 80, 84, 84, 74, 55, 0],
+            'Miercoles': [32, 47, 59, 66, 70, 71, 73, 74, 71, 61, 45, 0],
+            'Jueves':    [27, 40, 51, 58, 62, 65, 70, 74, 74, 65, 49, 0],
+            'Viernes':   [33, 50, 64, 74, 79, 84, 90, 96, 96, 86, 65, 41],
+            'Sabado':    [30, 47, 63, 74, 81, 86, 93, 99, 100, 91, 71, 45]
+        };
+
+        const hours = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+        const grid = document.getElementById('heatmapGrid');
+
+        // Helper: convert 0-100 score to heat class 0-9
+        function scoreToHeat(score) {
+            if (score === 0) return 0;
+            if (score <= 15) return 1;
+            if (score <= 25) return 2;
+            if (score <= 35) return 3;
+            if (score <= 45) return 4;
+            if (score <= 60) return 5;
+            if (score <= 72) return 6;
+            if (score <= 84) return 7;
+            if (score <= 94) return 8;
+            return 9;
+        }
+
+        // Header row
+        grid.innerHTML = '<div class="heatmap-header"></div>';
+        hours.forEach(h => {
+            grid.innerHTML += `<div class="heatmap-header">${h}</div>`;
+        });
+
+        // Data rows
+        Object.entries(heatmapData).forEach(([day, values]) => {
+            grid.innerHTML += `<div class="heatmap-day">${day}</div>`;
+            values.forEach((val, i) => {
+                const heat = scoreToHeat(val);
+                const displayVal = val > 0 ? val : '';
+                grid.innerHTML += `<div class="heatmap-cell heat-${heat}" data-tooltip="${day} ${hours[i]} — ${val}%">${displayVal}</div>`;
+            });
+        });
+
+        // ============ RADAR CHART ============
+        new Chart(document.getElementById('radarChart'), {
+            type: 'radar',
+            data: {
+                labels: ['Resenas Online', 'Especialidades', 'Presencia Digital', 'Ubicacion', 'Equipo', 'Precio Accesible'],
+                datasets: [
+                    {
+                        label: 'Blend (4.9, 164 rev)',
+                        data: [45, 95, 25, 95, 90, 70],
+                        borderColor: 'rgba(20, 184, 166, 1)',
+                        backgroundColor: 'rgba(20, 184, 166, 0.15)',
+                        borderWidth: 2.5,
+                        pointBackgroundColor: 'rgba(20, 184, 166, 1)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 1,
+                        pointRadius: 5
+                    },
+                    {
+                        label: 'IntegraMedica (~4.2, 500+ rev)',
+                        data: [65, 60, 70, 90, 50, 55],
+                        borderColor: 'rgba(251, 146, 60, 1)',
+                        backgroundColor: 'rgba(251, 146, 60, 0.1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(251, 146, 60, 1)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 1,
+                        pointRadius: 4
+                    },
+                    {
+                        label: 'Top Doctoralia (5.0, 200-418 rev)',
+                        data: [95, 35, 90, 55, 30, 50],
+                        borderColor: 'rgba(251, 191, 36, 1)',
+                        backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(251, 191, 36, 1)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 1,
+                        pointRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { font: { size: 11 }, padding: 20 }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(10, 14, 26, 0.9)',
+                        borderColor: 'rgba(20, 184, 166, 0.3)',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.r}/100`
+                        }
+                    }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            stepSize: 20,
+                            color: 'rgba(255,255,255,0.3)',
+                            backdropColor: 'transparent',
+                            font: { size: 10 }
+                        },
+                        grid: { color: 'rgba(255,255,255,0.08)' },
+                        pointLabels: {
+                            color: '#94a3b8',
+                            font: { size: 11, weight: 500 }
+                        },
+                        angleLines: { color: 'rgba(255,255,255,0.06)' }
+                    }
+                }
+            }
+        });
+
+        // ============ REVIEWS COMPARISON CHART (REAL DATA) ============
+        new Chart(document.getElementById('reviewsChart'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    'Dra. Hoffmeister',
+                    'IntegraMedica',
+                    'Dr. Pizarro',
+                    'Dr. Caro',
+                    'Dr. Nunez',
+                    'Blend (Google)',
+                    'Dra. Serrato',
+                    'Dr. Fuentes',
+                    'Dr. Toledo',
+                    'Dr. Seguel'
+                ],
+                datasets: [
+                    {
+                        label: 'Doctoralia',
+                        data: [418, 0, 335, 229, 202, 0, 135, 90, 57, 57],
+                        backgroundColor: 'rgba(251, 191, 36, 0.75)',
+                        borderRadius: 4,
+                        borderSkipped: false,
+                        barPercentage: 0.5
+                    },
+                    {
+                        label: 'Google Maps',
+                        data: [0, 500, 0, 0, 0, 164, 0, 0, 0, 0],
+                        backgroundColor: 'rgba(20, 184, 166, 0.75)',
+                        borderRadius: 4,
+                        borderSkipped: false,
+                        barPercentage: 0.5
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { font: { size: 11 }, padding: 16 }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(10, 14, 26, 0.9)',
+                        borderColor: 'rgba(20, 184, 166, 0.3)',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: (ctx) => ctx.parsed.x > 0 ? `${ctx.dataset.label}: ${ctx.parsed.x} resenas` : ''
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        stacked: true,
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { font: { size: 10 } }
+                    },
+                    y: {
+                        stacked: true,
+                        grid: { display: false },
+                        ticks: { font: { size: 10 } }
+                    }
+                }
+            }
+        });
+
+        // ============ IMPACT/EFFORT SCATTER CHART ============
+        new Chart(document.getElementById('impactEffortChart'), {
+            type: 'bubble',
+            data: {
+                datasets: [
+                    {
+                        label: 'Prioridad Alta',
+                        data: [
+                            { x: 15, y: 95, r: 18, label: '1. Doctoralia' },
+                            { x: 18, y: 90, r: 16, label: '2. Resenas Google' },
+                            { x: 12, y: 78, r: 14, label: '3. Fix Admin' },
+                            { x: 50, y: 92, r: 17, label: '4. Senaletica Mall' }
+                        ],
+                        backgroundColor: 'rgba(251, 113, 133, 0.6)',
+                        borderColor: 'rgba(251, 113, 133, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Prioridad Media',
+                        data: [
+                            { x: 20, y: 72, r: 13, label: '5. Exp. Javiera' },
+                            { x: 55, y: 70, r: 14, label: '6. Content RRSS' },
+                            { x: 75, y: 68, r: 13, label: '7. Horarios Sabado' }
+                        ],
+                        backgroundColor: 'rgba(251, 191, 36, 0.5)',
+                        borderColor: 'rgba(251, 191, 36, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Prioridad Baja',
+                        data: [
+                            { x: 80, y: 50, r: 12, label: '8. Seguros/Convenios' }
+                        ],
+                        backgroundColor: 'rgba(147, 197, 253, 0.5)',
+                        borderColor: 'rgba(147, 197, 253, 1)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { font: { size: 11 }, padding: 20 }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(10, 14, 26, 0.9)',
+                        borderColor: 'rgba(20, 184, 166, 0.3)',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        padding: 12,
+                        callbacks: {
+                            title: () => '',
+                            label: (ctx) => {
+                                const d = ctx.raw;
+                                return [d.label, `Esfuerzo: ${d.x}%`, `Impacto: ${d.y}%`];
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Esfuerzo requerido  \u2192',
+                            color: '#64748b',
+                            font: { size: 12, weight: 600 }
+                        },
+                        min: 0, max: 100,
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { callback: v => v + '%', stepSize: 25 }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Impacto esperado  \u2192',
+                            color: '#64748b',
+                            font: { size: 12, weight: 600 }
+                        },
+                        min: 0, max: 100,
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { callback: v => v + '%', stepSize: 25 }
+                    }
+                }
+            }
+        });
+
+        // ============ SMOOTH SCROLL ============
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+    });
+    </script>
+</body>
+</html>
